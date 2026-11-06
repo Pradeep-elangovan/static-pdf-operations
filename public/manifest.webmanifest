@@ -1,0 +1,11 @@
+{
+  "name": "Static PDF Operations",
+  "short_name": "PDF Ops",
+  "description": "Merge, split, rearrange, unlock and create PDFs. Files never leave your device.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f5f7",
+  "theme_color": "#0f6b5c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
