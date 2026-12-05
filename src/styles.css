@@ -554,3 +554,52 @@ footer {
   top: 50%;
   max-width: none;
 }
+
+/* Drag to reorder (Images to PDF). The grip bar starts a drag, the rest of the card scrolls normally. */
+.drag-handle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  background: var(--bg);
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.drag-handle .grip {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.card.dragging {
+  opacity: 0.3;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  transform: scale(1.04);
+  cursor: grabbing;
+}
+
+body.sorting,
+body.sorting * {
+  cursor: grabbing !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reorder-hint {
+  margin-top: 12px;
+}

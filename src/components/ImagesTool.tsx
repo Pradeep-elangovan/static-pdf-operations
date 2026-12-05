@@ -3,6 +3,7 @@ import { imagesToPdf, type ImageItem, type PageSize } from '../lib/images';
 import { newId } from '../lib/pdfFiles';
 import { savePdf } from '../lib/download';
 import { FilePicker } from './FilePicker';
+import { Sortable } from './Sortable';
 
 export function ImagesTool() {
   const [items, setItems] = useState<ImageItem[]>([]);
@@ -40,6 +41,16 @@ export function ImagesTool() {
     });
   };
 
+  /** Moves the image at `from` to position `to`, used by dragging. */
+  const reorder = (from: number, to: number) =>
+    setItems((prev) => {
+      if (from === to || from < 0 || to < 0 || from >= prev.length || to >= prev.length) return prev;
+      const next = [...prev];
+      const [picked] = next.splice(from, 1);
+      next.splice(to, 0, picked);
+      return next;
+    });
+
   const rotate = (id: string) =>
     setItems((prev) => prev.map((i) => (i.id === id ? { ...i, rotation: (i.rotation + 90) % 360 } : i)));
 
@@ -70,14 +81,33 @@ export function ImagesTool() {
 
       {items.length > 0 && (
         <>
-          <ol className="grid">
-            {items.map((item, i) => (
-              <li className="card" key={item.id}>
+          {items.length > 1 && <p className="hint reorder-hint">Hold the grip bar on a picture and drag it to reorder.</p>}
+          <Sortable
+            items={items}
+            getId={(item) => item.id}
+            onMove={reorder}
+            label="Images in page order"
+            renderGhost={(item) => (
+              <div className="thumb">
+                <img src={item.url} alt="" draggable={false} style={{ transform: `rotate(${item.rotation}deg)` }} />
+              </div>
+            )}
+            renderItem={(item, i, handleProps) => (
+              <>
+                <div className="drag-handle" {...handleProps} aria-hidden="true">
+                  <span className="grip">⠿</span>
+                  <span className="num">{i + 1}</span>
+                </div>
                 <div className="thumb">
-                  <img src={item.url} alt={item.file.name} style={{ transform: `rotate(${item.rotation}deg)` }} />
+                  <img
+                    src={item.url}
+                    alt={item.file.name}
+                    draggable={false}
+                    style={{ transform: `rotate(${item.rotation}deg)` }}
+                  />
                 </div>
                 <p className="card-name" title={item.file.name}>
-                  <span className="num">{i + 1}</span> {item.file.name}
+                  {item.file.name}
                 </p>
                 <div className="tools">
                   <button type="button" className="ghost" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${item.file.name} earlier`}>
@@ -93,9 +123,9 @@ export function ImagesTool() {
                     ✕
                   </button>
                 </div>
-              </li>
-            ))}
-          </ol>
+              </>
+            )}
+          />
 
           <div className="options">
             <div>
