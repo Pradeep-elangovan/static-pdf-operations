@@ -5,6 +5,7 @@ Merge, split, rearrange, unlock and create PDFs. Everything runs in the browser.
 ## Tools
 
 - **Merge and rearrange:** add several PDFs, drag pages into order, rotate or delete pages, save one PDF.
+- **Print layout** (inside Merge and rearrange): put several pages on each sheet of paper. Choose A5, A4, A3, US Letter or US Legal, and 1, 2, 4, 6 or 9 pages per sheet, or a custom count for each sheet (for example 1 page on the first sheet, then 4 on the next). Choose how the paper is flipped for two-sided printing. A live preview shows every sheet, and the saved PDF matches it. Print the saved file at Actual size (100%).
 - **Split:** by page ranges (`1-3, 5, 7-9`), every N pages, or one file per page. Several files download as a zip.
 - **Images to PDF:** JPG, PNG and WebP images, one per page, with reorder, rotate, page size and margin.
 - **Remove password:** enter the password once and save a copy that opens without one. Protected files added to any tool ask for the password automatically.

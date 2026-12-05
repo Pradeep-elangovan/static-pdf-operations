@@ -17,8 +17,8 @@ function open(fileId: string, bytes: Uint8Array) {
 }
 
 /** Small preview of one page (without any rotation the person added). Rendered one at a time. */
-export function thumbnail(fileId: string, bytes: Uint8Array, pageIndex: number): Promise<string> {
-  const key = `${fileId}:${pageIndex}`;
+export function thumbnail(fileId: string, bytes: Uint8Array, pageIndex: number, size = 280): Promise<string> {
+  const key = `${fileId}:${pageIndex}:${size}`;
   const hit = thumbs.get(key);
   if (hit) return Promise.resolve(hit);
 
@@ -28,7 +28,7 @@ export function thumbnail(fileId: string, bytes: Uint8Array, pageIndex: number):
     const doc = await open(fileId, bytes);
     const page = await doc.getPage(pageIndex + 1);
     const base = page.getViewport({ scale: 1 });
-    const scale = 280 / Math.max(base.width, base.height);
+    const scale = size / Math.max(base.width, base.height);
     const viewport = page.getViewport({ scale });
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);

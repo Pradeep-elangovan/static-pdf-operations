@@ -5,6 +5,7 @@ import { releaseFile, thumbnail } from '../lib/render';
 import { savePdf } from '../lib/download';
 import { useAskPassword } from '../password';
 import { FilePicker } from './FilePicker';
+import { PrintLayoutPanel } from './PrintLayoutPanel';
 
 function Thumb({ source, pageIndex, rotation }: { source: PdfSource; pageIndex: number; rotation: number }) {
   const [url, setUrl] = useState<string | null>(null);
@@ -37,6 +38,7 @@ export function OrganizeTool() {
   const [pages, setPages] = useState<PageRef[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [printOpen, setPrintOpen] = useState(false);
   const dragUid = useRef<string | null>(null);
 
   const byId = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
@@ -204,10 +206,30 @@ export function OrganizeTool() {
             <button type="button" onClick={exportPdf} disabled={busy}>
               {busy ? 'Working…' : `Save PDF (${pages.length} ${pages.length === 1 ? 'page' : 'pages'})`}
             </button>
+            <button
+              type="button"
+              className="ghost"
+              aria-expanded={printOpen}
+              aria-controls="print-layout-panel"
+              onClick={() => setPrintOpen((v) => !v)}
+            >
+              {printOpen ? 'Hide print layout' : 'Print layout…'}
+            </button>
             <button type="button" className="ghost" onClick={clear} disabled={busy}>
               Clear all
             </button>
           </div>
+
+          {printOpen && (
+            <div id="print-layout-panel" className="print-panel">
+              <h3>Print layout</h3>
+              <p className="lead">
+                Put several pages on each sheet of paper, in the order above. The preview shows what will print.
+                Reorder, rotate or delete pages above and the preview updates.
+              </p>
+              <PrintLayoutPanel sources={sources} pages={pages} />
+            </div>
+          )}
         </>
       )}
       {error && (

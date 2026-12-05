@@ -364,3 +364,193 @@ footer {
     transition: none;
   }
 }
+
+/* Print layout: settings on the right, preview on the left. Stacks on narrow screens. */
+.print-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
+  gap: 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.print-settings {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 8px;
+}
+
+.print-settings label {
+  margin: 0 0 4px;
+}
+
+.print-settings .check,
+.print-settings .radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.print-settings select {
+  max-width: none;
+}
+
+.print-settings fieldset {
+  margin: 0;
+}
+
+.note {
+  margin: 8px 0;
+  padding: 8px 10px;
+  font-size: 0.875rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+
+.summary {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 6px 12px;
+  margin: 0 !important;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.segment.on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segment:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.print-preview {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.sheet-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8125rem;
+}
+
+.sheet-head select {
+  width: auto;
+  padding: 2px 6px;
+  font-size: 0.8125rem;
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.2);
+}
+
+.placed {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #555;
+}
+
+.placed.bordered {
+  outline: 1px solid #8c8c8c;
+  outline-offset: -1px;
+}
+
+.placed img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  .print-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .print-settings,
+  .print-preview {
+    grid-column: 1;
+    position: static;
+  }
+  .print-settings {
+    grid-row: 1;
+  }
+  .print-preview {
+    grid-row: 2;
+  }
+}
+
+.print-panel {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.print-panel h3 {
+  margin: 12px 0 4px;
+  font-size: 1.125rem;
+}
+
+/* A page turned a quarter: its picture is sized from the box's other side, then centred and rotated. */
+.placed img.quarter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+}
